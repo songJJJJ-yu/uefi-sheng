@@ -44,6 +44,7 @@ jobs:
             done
           done
           echo "pkgpath:"; ls -la pkgpath
+          git submodule update --init --recursive --depth 1
           bash ./setup_env.sh -p apt && bash ./build_active_devices.sh -r DEBUG
 
       - name: Upload UEFI images
