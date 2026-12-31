@@ -34,7 +34,17 @@ jobs:
           git -C ../UniXNU checkout 716bf7aa7ca58e9b3483d4f2b3bf3841b6c5daaa
           git -C ../UniXNU submodule update --init --recursive --depth 1
       - name: Build UEFI for active devices
-        run: bash ./setup_env.sh -p apt && bash ./build_active_devices.sh -r DEBUG
+        env:
+          FEATURE_CONFIG_PATH: /home/runner/work/uefi-sheng/uefi-sheng/pkgpath
+        run: |
+          mkdir -p pkgpath
+          for d in ../UniXNU/drivers/*/ ../UniXNU/kits/*/; do
+            for pkg in "$d"*Pkg; do
+              [ -d "$pkg" ] && ln -sfn "$(cd "$pkg" && pwd)" "pkgpath/$(basename "$pkg")"
+            done
+          done
+          echo "pkgpath:"; ls -la pkgpath
+          bash ./setup_env.sh -p apt && bash ./build_active_devices.sh -r DEBUG
 
       - name: Upload UEFI images
         uses: actions/upload-artifact@v7
