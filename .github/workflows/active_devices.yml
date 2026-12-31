@@ -32,6 +32,7 @@ jobs:
         run: |
           git clone https://github.com/zus12873/UniXNU.git ../UniXNU
           git -C ../UniXNU checkout 716bf7aa7ca58e9b3483d4f2b3bf3841b6c5daaa
+          git -C ../UniXNU submodule update --init --recursive --depth 1
       - name: Build UEFI for active devices
         run: bash ./setup_env.sh -p apt && bash ./build_active_devices.sh -r DEBUG
 
